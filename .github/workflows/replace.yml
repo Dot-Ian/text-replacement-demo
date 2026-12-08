@@ -14,6 +14,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: checkout repository
+        run: sed -i 's/ABCD/UBE/g' message.txt
+
       - name: Checkout repository
         run: cat message.txt
 
