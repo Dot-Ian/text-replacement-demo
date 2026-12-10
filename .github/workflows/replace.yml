@@ -16,9 +16,12 @@ jobs:
 
       - name: Change content of file
         run: | 
-          sed -i 's/USERNAME/${{ secrets.USERNAME}}/g' message.txt 
-          sed -i 's/PASSWORD/${{ secrets.PASSWORD}}/g' message.txt
-
+          sed -i 's/USERNAME/${USER}/g' message.txt 
+          sed -i 's/PASSWORD/${PASSWORD}/g' message.txt
+        env: 
+          USER: ${{ secrets.USERNAME}}
+          PASS: ${{ secrets.PASSWORD}}
+          
       - name: Display content of file
         run: cat message.txt
         
