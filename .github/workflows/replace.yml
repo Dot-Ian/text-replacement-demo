@@ -16,8 +16,8 @@ jobs:
 
       - name: Change content of file
         run: | 
-          sed -i 's/USERNAME/AVP/g' message.txt 
-          sed -i 's/PASSWORD/YAM/g' message.txt
+          sed -i 's/USERNAME/${{ secrets.USERNAME}}/g' message.txt 
+          sed -i 's/PASSWORD/${{ secrets.PASSWORD}}/g' message.txt
 
       - name: Display content of file
         run: cat message.txt
