@@ -14,10 +14,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: checkout repository
-        run: sed -i 's/ABCD/UBE/g' message.txt
+      - name: Change content of file
+        run: | 
+          sed -i 's/USERNAME/AVP/g' message.txt 
+          sed -i 's/PASSWORD/YAM/g' message.txt
 
-      - name: Checkout repository
+      - name: Display content of file
         run: cat message.txt
+        
 
       
